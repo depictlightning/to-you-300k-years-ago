@@ -1,0 +1,6 @@
+# Exclude local packaged zip (>100MB GitHub file limit) and non-source temp files
+*.zip
+abd62470f98c4fd53bed647a05cce1ab.jpg
+plan.md
+.DS_Store
+Thumbs.db

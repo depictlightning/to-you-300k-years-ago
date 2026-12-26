@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>致三十万年前的你 · 回响计划</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body data-lens="human">
+  <!-- Ambient Fullscreen Backdrop -->
+  <div id="app-shell">
+    <!-- Title Screen -->
+    <section id="title-screen" class="title-screen active" aria-label="标题界面">
+      <!-- Deepest Hidden Finale Easter Egg Layer (barely perceptible Thousand-Layers cosmos) -->
+      <div class="title-cosmos-easter" aria-hidden="true"></div>
+      <!-- Pure-Image 3-Row Cinema Filmstrip Wall (电影拉片式胶片墙) -->
+      <div id="title-filmstrip-wall" class="title-filmstrip-wall" aria-hidden="true"></div>
+      <canvas id="title-ember-canvas" class="title-ember-canvas"></canvas>
+      <div class="title-vignette"></div>
+      <div class="title-content">
+        <div class="title-kicker">300,000 B.C.  ──  A.D. 10,000</div>
+        <h1 class="title-main" id="meta-title">致三十万年前的你</h1>
+        <div class="title-divider">
+          <span></span><i>✦</i><span></span>
+        </div>
+        <p class="title-tagline">
+          「三十万年很长，长到足以抹平一切王朝与废墟；<br />
+          三十万年又很短，短到那些微光，至今仍在星海里闪耀。」
+        </p>
+        <div class="title-actions">
+          <button id="btn-start" class="btn-primary btn-start">
+            <span class="btn-glow"></span>
+            <span class="btn-label">开始完整回响</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button id="btn-title-sound" class="btn-ghost" title="切换音效">
+            <span class="sound-icon">🔊</span>
+            <span class="sound-text">声景已开启</span>
+          </button>
+        </div>
+        <div class="title-quick-jump" aria-label="快捷章节入口">
+          <span class="quick-jump-label">或直接跳转记忆节点</span>
+          <div class="quick-jump-pills">
+            <button class="quick-pill" data-jump-scene="prologue_classroom">序幕 · 公元一万年教室</button>
+            <button class="quick-pill" data-jump-scene="intro_apocalypse">引子 · 末日与回响计划</button>
+            <button class="quick-pill highlight" data-jump-scene="era1_cave">第一幕 · 三十万年前（史前岩洞）</button>
+            <button class="quick-pill highlight" data-jump-scene="era2_trench">第二幕 · 百年战火（战壕与橘猫）</button>
+            <button class="quick-pill highlight" data-jump-scene="era3_apartment">第三幕 · 末日前夜（公寓与小七）</button>
+          </div>
+        </div>
+        <div class="title-version" id="meta-version">回响层 #10,000 · 星海仍在回响</div>
+      </div>
+    </section>
+
+    <!-- Main Theater Container -->
+    <main id="theater" class="theater hidden">
+      <!-- Top HUD -->
+      <header id="top-hud" class="top-hud">
+        <div class="hud-left">
+          <div class="chapter-menu-wrap">
+            <button id="btn-chapter-menu" class="chapter-btn" title="章节跳转 / 独立查看任意节点" aria-expanded="false">
+              ☰ 章节
+            </button>
+            <div id="chapter-drawer" class="chapter-drawer hidden" role="menu">
+              <div class="chapter-drawer-title">记忆节点跳转</div>
+              <button class="chapter-item" data-chapter-scene="prologue_classroom">序幕 · 公元一万年教室</button>
+              <button class="chapter-item" data-chapter-scene="intro_apocalypse">引子 · 末日净土</button>
+              <button class="chapter-item" data-chapter-scene="intro_brain">引子 · 回响计划</button>
+              <button class="chapter-item" data-chapter-scene="era1_cave">第一幕 · 史前岩洞探索</button>
+              <button class="chapter-item" data-chapter-scene="era1_ice_twist">第一幕 · 冰洞反转与抉择</button>
+              <button class="chapter-item" data-chapter-scene="era1_branch_love">分支 A · 破冰线</button>
+              <button class="chapter-item" data-chapter-scene="era1_branch_ashes_1">分支 B · 灰烬与余温线</button>
+              <button class="chapter-item history-item" data-chapter-scene="era1_history">📜 历史注脚 · 愈合的股骨</button>
+              <div class="chapter-drawer-sep">第二幕 · 1914 百年战火</div>
+              <button class="chapter-item" data-chapter-scene="era2_trench">第二幕 · 战壕与橘猫探索</button>
+              <button class="chapter-item" data-chapter-scene="era2_twist">第二幕 · 坐标真相与抉择</button>
+              <button class="chapter-item" data-chapter-scene="era2_branch_love">第二幕分支 A · 停火线</button>
+              <button class="chapter-item" data-chapter-scene="era2_branch_ashes_1">第二幕分支 B · 废墟苹果酒线</button>
+              <button class="chapter-item history-item" data-chapter-scene="era2_history">📜 历史注脚 · 1914 圣诞休战</button>
+              <div class="chapter-drawer-sep">第三幕 · 末日前夜</div>
+              <button class="chapter-item" data-chapter-scene="era3_apartment">第三幕 · 旧公寓与小七</button>
+              <button class="chapter-item" data-chapter-scene="era3_twist">第三幕 · 红光接管与抉择</button>
+              <button class="chapter-item" data-chapter-scene="era3_branch_love">第三幕分支 A · 最后一张创可贴</button>
+              <button class="chapter-item" data-chapter-scene="era3_branch_ashes_1">第三幕分支 B · 电流过载</button>
+              <button class="chapter-item" data-chapter-scene="era3_flashback">第三幕回溯 · 从零到一的狂热</button>
+              <button class="chapter-item history-item" data-chapter-scene="era3_history">📜 历史注脚 · 图灵与 AI 寒冬先驱</button>
+              <div class="chapter-drawer-sep">终章与千层彩蛋</div>
+              <button class="chapter-item" data-chapter-scene="ending_teardrop">终章 · 『零』的眼泪</button>
+              <button class="chapter-item" data-chapter-scene="ending_classroom">终章 · 公元一万年晴空</button>
+              <button class="chapter-item special-ending" data-chapter-scene="ending_hub">✦ 终极彩蛋 · 千层意象</button>
+            </div>
+          </div>
+          <div class="era-badge" id="hud-era-tag">序幕</div>
+          <h2 class="scene-title" id="hud-scene-title">羊皮卷上的历史</h2>
+        </div>
+
+        <div class="hud-center" title="『零』的观测波频：随人类温度升高而从冷蓝转为暖金">
+          <div class="wave-meta">
+            <span class="wave-label">零 · 观测波频</span>
+            <span class="wave-temp" id="hud-brain-temp">温度 0.20</span>
+          </div>
+          <canvas id="brain-wave-canvas" width="260" height="38"></canvas>
+        </div>
+
+        <div class="hud-right">
+          <div id="clue-badge" class="clue-badge hidden" title="在『零』的 AI 扫描视角下寻找异常线索">
+            <span class="clue-dot"></span>
+            <span id="clue-badge-text">异常线索: 0/1</span>
+          </div>
+
+          <div class="lens-toggle-wrap">
+            <button id="btn-lens-toggle" class="lens-toggle hidden" title="切换视角 (快捷键 L 或 Tab)">
+              <span class="lens-pill lens-human active">罗德视角</span>
+              <span class="lens-swap">⇄</span>
+              <span class="lens-pill lens-ai">零的视角（AI 扫描）</span>
+            </button>
+            <div id="lens-onboarding-callout" class="lens-callout hidden" role="status">
+              <div class="lens-callout-arrow"></div>
+              <p class="lens-callout-text">
+                提示：进入第一幕！点击此处可随时切换【罗德视角】⇄【零的视角（AI 扫描）】，扫描物件可发现隐藏线索！
+              </p>
+              <div class="lens-callout-footer">
+                <span class="lens-callout-key">快捷键 L / Tab</span>
+                <button id="btn-lens-hint-dismiss" class="btn-callout-ok">知道了</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-hud-sound" class="icon-btn" title="静音 / 开启声音" aria-label="切换声音">
+            <span id="hud-sound-icon">🔊</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 16:9 Cinematic Stage -->
+      <div class="stage-viewport">
+        <div id="stage-frame" class="stage-frame">
+          <!-- Parallax + Ken Burns Art Layer -->
+          <div id="art-parallax" class="art-parallax">
+            <div id="scene-fallback" class="scene-fallback"></div>
+            <img id="scene-image" class="scene-image" alt="场景插画" draggable="false" />
+          </div>
+
+          <!-- Atmospheric Vignette -->
+          <div class="stage-vignette"></div>
+
+          <!-- Motion-Comic Multi-Panel Grid (layout: comic-3 / comic-4) -->
+          <div id="comic-grid" class="comic-grid hidden" aria-label="漫画分镜"></div>
+
+          <!-- Particle FX Canvas -->
+          <canvas id="fx-canvas" class="fx-canvas"></canvas>
+
+          <!-- Holographic DNA Decode Pulse Overlay (per-dialogue effect: "dna_decode") -->
+          <div id="dna-decode-overlay" class="dna-decode-overlay hidden" aria-hidden="true">
+            <canvas id="dna-decode-canvas" class="dna-decode-canvas"></canvas>
+            <div class="dna-decode-banner">
+              <span class="dna-decode-dot"></span>
+              <span class="dna-decode-code">ATCG // SEQ_RHODE_001 // 基因序列解析完成</span>
+              <span class="dna-decode-target">TARGET: -300,000 YR</span>
+            </div>
+          </div>
+
+          <!-- Cave Mural Mini Stamp (shown after player draws in era1_cave) -->
+          <div id="mural-stamp" class="mural-stamp hidden" title="你在岩壁上留下的信物">
+            <img id="mural-stamp-img" alt="岩壁涂鸦" />
+            <span class="mural-stamp-label">你的信物</span>
+          </div>
+
+          <!-- AI Scan HUD Overlay (visible when lens=ai) -->
+          <div id="ai-scan-overlay" class="ai-scan-overlay" aria-hidden="true">
+            <div class="scan-grid"></div>
+            <div class="scan-lines"></div>
+            <div class="scan-sweep"></div>
+            <div class="scan-corner tl">
+              <div class="tele-line">SYS_SIM // DNA_ERA_01</div>
+              <div class="tele-line dim" id="scan-tele-scene">NODE: READY</div>
+            </div>
+            <div class="scan-corner tr">
+              <div class="tele-line">OPT_FACE_CLONE: -37.4% GPU</div>
+              <div class="tele-line alert" id="scan-tele-anomaly">ANOMALY_SCAN: ACTIVE</div>
+            </div>
+            <div class="scan-corner bl">
+              <div class="tele-line dim" id="scan-tele-coords">XY: 50.0% / 50.0%</div>
+            </div>
+            <div class="scan-corner br">
+              <div class="tele-line">ULTIMATE_BRAIN // RATIONAL_LENS</div>
+            </div>
+          </div>
+
+          <!-- Interactive Hotspots Layer -->
+          <div id="hotspot-layer" class="hotspot-layer"></div>
+
+          <!-- Toast Notification (Clue Captured / Doodle Saved) -->
+          <div id="toast-container" class="toast-container"></div>
+
+          <!-- Scene Transition Overlay (fade / parchment_tear / glitch / dna_dive) -->
+          <div id="transition-overlay" class="transition-overlay">
+            <div class="tear-half tear-left"></div>
+            <div class="tear-half tear-right"></div>
+            <div class="tear-flash"></div>
+            <div class="glitch-slice s1"></div>
+            <div class="glitch-slice s2"></div>
+            <div class="glitch-slice s3"></div>
+            <canvas id="dna-dive-canvas" class="dna-dive-canvas"></canvas>
+            <div id="dna-dive-hud" class="dna-dive-hud">
+              <div class="dive-tele-top">ATCG // SEQ_RHODE_001 // 基因序列解析完成</div>
+              <div class="dive-tele-main" id="dna-dive-year">DIVE: -300,000 YR</div>
+              <div class="dive-tele-sub">ECHO_PROTOCOL // SYNCHRONIZING ANCESTRAL MEMORY</div>
+            </div>
+          </div>
+
+          <!-- Bottom Dialogue / Exploration Panel -->
+          <div id="bottom-panel" class="bottom-panel">
+            <!-- Dialogue Box -->
+            <div id="dialogue-box" class="dialogue-box" role="button" tabindex="0" aria-label="点击继续对话">
+              <div class="dialogue-header">
+                <span id="speaker-badge" class="speaker-badge role-narrator">旁白</span>
+                <span id="dialogue-progress" class="dialogue-progress">1 / 1</span>
+              </div>
+              <p id="dialogue-text" class="dialogue-text"></p>
+              <div class="dialogue-footer">
+                <span class="dialogue-hint" id="dialogue-hint">点击或按 空格 / Enter 继续</span>
+                <span class="dialogue-caret" id="dialogue-caret">▼</span>
+              </div>
+            </div>
+
+            <!-- Linear Next Button Bar -->
+            <div id="action-bar" class="action-bar hidden">
+              <div class="action-bar-info" id="action-bar-info"></div>
+              <div class="action-bar-buttons">
+                <button id="btn-replay-dialogue" class="btn-subtle hidden">重听对话</button>
+                <button id="btn-alt-branch" class="btn-ghost btn-alt-branch hidden">↺ 体验另一条线</button>
+                <button id="btn-next-scene" class="btn-primary">
+                  <span class="btn-label" id="btn-next-label">继续</span>
+                  <span class="btn-arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotspot Inspection Modal -->
+          <div id="hotspot-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+            <div class="inspect-card">
+              <div class="inspect-header">
+                <div class="inspect-title-wrap">
+                  <span id="inspect-lens-tag" class="inspect-lens-tag">人类温度 · 罗德视角</span>
+                  <h3 id="inspect-title" class="inspect-title">调查物件</h3>
+                </div>
+                <button id="btn-inspect-close" class="modal-close" aria-label="关闭">✕</button>
+              </div>
+
+              <div id="inspect-clue-banner" class="inspect-clue-banner hidden">
+                <span class="clue-pulse-icon">⚠</span>
+                <div>
+                  <div class="clue-banner-title">异常线索已捕获！</div>
+                  <div class="clue-banner-sub" id="inspect-clue-name">断矛上的狼牙齿痕</div>
+                </div>
+              </div>
+
+              <p id="inspect-body" class="inspect-body"></p>
+
+              <div class="inspect-banter">
+                <div class="banter-item banter-rhode" id="banter-rhode-wrap">
+                  <span class="banter-speaker">罗德</span>
+                  <p id="inspect-rhode-comment"></p>
+                </div>
+                <div class="banter-item banter-brain" id="banter-brain-wrap">
+                  <span class="banter-speaker">零</span>
+                  <p id="inspect-brain-comment"></p>
+                </div>
+              </div>
+
+              <div class="inspect-actions">
+                <button id="btn-inspect-flip-lens" class="btn-lens-inline">
+                  ⇄ 切换到理性扫描视角对比
+                </button>
+                <div class="inspect-actions-right">
+                  <button id="btn-inspect-exit-advance" class="btn-primary hidden">
+                    <span class="btn-label">追入暴风雪中的冰洞</span>
+                    <span class="btn-arrow">→</span>
+                  </button>
+                  <button id="btn-inspect-ok" class="btn-secondary">收起</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cave Doodle Stone-Tablet Modal -->
+          <div id="doodle-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+            <div class="doodle-card">
+              <div class="doodle-header">
+                <div>
+                  <span class="doodle-kicker">三十万年前 · 岩壁信物</span>
+                  <h3 id="doodle-title" class="doodle-title">在岩壁上画下你的印记</h3>
+                </div>
+                <div class="doodle-header-right">
+                  <button id="btn-doodle-flip-lens" class="btn-lens-inline compact">⇄ 切换视角</button>
+                  <button id="btn-doodle-close" class="modal-close" aria-label="关闭">✕</button>
+                </div>
+              </div>
+
+              <div class="doodle-layout">
+                <div class="doodle-canvas-col">
+                  <div class="stone-tablet">
+                    <canvas id="doodle-canvas" width="460" height="300"></canvas>
+                  </div>
+
+                  <div class="doodle-toolbar">
+                    <div class="tool-group">
+                      <span class="tool-label">颜料</span>
+                      <button class="swatch active" data-color="#1d1815" style="--swatch:#1d1815" title="木炭黑"></button>
+                      <button class="swatch" data-color="#c9562e" style="--swatch:#c9562e" title="赭石红"></button>
+                      <button class="swatch" data-color="#eab548" style="--swatch:#eab548" title="暖阳黄"></button>
+                      <button class="swatch" data-color="#efe6d5" style="--swatch:#efe6d5" title="骨灰白"></button>
+                    </div>
+                    <div class="tool-group">
+                      <span class="tool-label">笔触</span>
+                      <button class="size-btn" data-size="3">细</button>
+                      <button class="size-btn active" data-size="6">中</button>
+                      <button class="size-btn" data-size="11">粗</button>
+                    </div>
+                    <div class="tool-group">
+                      <button id="btn-doodle-clear" class="btn-subtle compact">清空</button>
+                    </div>
+                  </div>
+
+                  <div class="doodle-presets">
+                    <span class="tool-label">或一键临摹远古图案：</span>
+                    <button class="preset-btn" data-preset="hands">🤝 牵手小人</button>
+                    <button class="preset-btn" data-preset="flower">🌼 野花</button>
+                    <button class="preset-btn" data-preset="sun">☀ 太阳</button>
+                  </div>
+                </div>
+
+                <div class="doodle-story-col">
+                  <p id="doodle-desc" class="doodle-desc"></p>
+                  <div class="inspect-banter compact">
+                    <div class="banter-item banter-rhode">
+                      <span class="banter-speaker">罗德</span>
+                      <p id="doodle-rhode-comment"></p>
+                    </div>
+                    <div class="banter-item banter-brain">
+                      <span class="banter-speaker">零</span>
+                      <p id="doodle-brain-comment"></p>
+                    </div>
+                  </div>
+                  <div class="doodle-tip">你的涂鸦会留在岩洞石壁上，并印在通关后的《人类情感 DNA 试玩明信片》中。</div>
+                  <button id="btn-doodle-save" class="btn-primary full-width">
+                    <span class="btn-label">刻在岩壁上并保存信物</span>
+                    <span class="btn-arrow">✦</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Trench Cat Note Modal (action: "cat_note") -->
+          <div id="cat-note-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+            <div class="cat-note-card">
+              <div class="doodle-header">
+                <div>
+                  <span class="doodle-kicker">1914 · 西线无人区信使</span>
+                  <h3 id="cat-note-title" class="doodle-title">肥橘猫“土豆”与项圈纸条</h3>
+                </div>
+                <div class="doodle-header-right">
+                  <button id="btn-cat-flip-lens" class="btn-lens-inline compact">⇄ 切换视角</button>
+                  <button id="btn-cat-close" class="modal-close" aria-label="关闭">✕</button>
+                </div>
+              </div>
+
+              <p id="cat-note-desc" class="doodle-desc"></p>
+
+              <div class="vintage-letter">
+                <div class="letter-stamp">项圈原信 · 沾着雨水与苹果酒味</div>
+                <p class="letter-text">
+                  「对面战壕的伙计：你们的洋葱汤太咸了，肥猫“土豆”已经投诚到我们这边吃炖苹果和肉罐头了。今晚别乱打炮，土豆刚吃撑，跑不动。——四号掩体·老烟斗」
+                </p>
+              </div>
+
+              <div id="cat-reply-picker" class="cat-reply-picker">
+                <div class="reply-picker-label">写一张回信绑在土豆项圈上，让它跑回对面战壕：</div>
+                <button class="reply-option-btn" data-reply-idx="0">
+                  「胡说！土豆明明是嫌你们苹果酒太酸才跑回来避雨的——附半块军用饼干。」
+                </button>
+                <button class="reply-option-btn" data-reply-idx="1">
+                  「今晚雨停就歇火十分钟吧，我拿走调的口琴给土豆吹首摇篮曲。」
+                </button>
+                <button class="reply-option-btn" data-reply-idx="2">
+                  「替我摸摸它的圆肚子。要是明早天晴，咱们把枪口都抬高三尺。」
+                </button>
+              </div>
+
+              <div id="cat-reply-result" class="cat-reply-result hidden">
+                <div class="cat-return-grid">
+                  <div class="cat-sketch-box" title="敌军士兵画在纸条背面的炭笔自画像">
+                    <svg viewBox="0 0 180 180" class="portrait-svg" aria-label="炭笔自画像">
+                      <rect x="4" y="4" width="172" height="172" rx="6" fill="#e6d6b8" stroke="#7d6448" stroke-width="2" stroke-dasharray="4 3"/>
+                      <!-- Crooked WW1 Brodie Helmet -->
+                      <path d="M26 74 Q92 34 156 64 Q166 70 150 76 Q90 66 30 82 Q18 82 26 74 Z" fill="#4c483d" stroke="#231f1b" stroke-width="2.5"/>
+                      <path d="M48 64 Q88 26 134 56" fill="none" stroke="#231f1b" stroke-width="3"/>
+                      <!-- Young Soldier Face (subtly reminiscent of young Rhode) -->
+                      <path d="M56 78 Q54 122 74 144 Q92 156 110 144 Q126 122 124 76" fill="#dfd0b6" stroke="#2b241e" stroke-width="2.6"/>
+                      <!-- Stray messy hair lock under crooked helmet -->
+                      <path d="M60 79 Q67 90 73 82 M109 76 Q116 86 121 78" fill="none" stroke="#362c22" stroke-width="2.2" stroke-linecap="round"/>
+                      <!-- Stubborn youthful eyebrows & eyes -->
+                      <path d="M67 96 L83 99" stroke="#2b241e" stroke-width="2.8" stroke-linecap="round"/>
+                      <path d="M113 95 L97 99" stroke="#2b241e" stroke-width="2.8" stroke-linecap="round"/>
+                      <circle cx="75" cy="106" r="3" fill="#231f1b"/>
+                      <circle cx="105" cy="106" r="3" fill="#231f1b"/>
+                      <!-- Nose & wry young grin -->
+                      <path d="M90 103 L88 120 L94 121" fill="none" stroke="#2b241e" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M77 132 Q91 141 105 131" fill="none" stroke="#2b241e" stroke-width="2.2" stroke-linecap="round"/>
+                      <!-- Tiny doodle cat ears beside signature -->
+                      <path d="M126 144 L132 135 L138 144 L144 135 L150 144" fill="none" stroke="#6c543c" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="sketch-caption">纸条背面的炭笔自画像</span>
+                  </div>
+                  <div class="cat-return-text">
+                    <div class="letter-stamp warm">十分钟后 · 土豆叼回的回信</div>
+                    <p id="cat-returned-reply" class="returned-reply-copy"></p>
+                    <p class="returned-foreshadow">
+                      背面画着一张歪歪扭扭的炭笔自画像——那顶歪斜钢盔下倔强又带着几分少年气的眉眼，竟与战壕里这个年轻通信兵有几分神似。
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inspect-banter compact">
+                <div class="banter-item banter-rhode">
+                  <span class="banter-speaker">罗德</span>
+                  <p id="cat-rhode-comment"></p>
+                </div>
+                <div class="banter-item banter-brain">
+                  <span class="banter-speaker">零</span>
+                  <p id="cat-brain-comment"></p>
+                </div>
+              </div>
+
+              <div class="inspect-actions">
+                <span class="doodle-tip" id="cat-note-status">选一句回信，看看对面战壕会捎回什么。</span>
+                <button id="btn-cat-done" class="btn-secondary">收好纸条</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Band-Aid Modal (action: "bandaid") -->
+          <div id="bandaid-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+            <div class="bandaid-card">
+              <div class="doodle-header">
+                <div>
+                  <span class="doodle-kicker">末日前夜 · 负伤老战士的仪式感</span>
+                  <h3 id="bandaid-title" class="doodle-title">创可贴铁盒与小七的划痕</h3>
+                </div>
+                <div class="doodle-header-right">
+                  <button id="btn-bandaid-flip-lens" class="btn-lens-inline compact">⇄ 切换视角</button>
+                  <button id="btn-bandaid-close" class="modal-close" aria-label="关闭">✕</button>
+                </div>
+              </div>
+
+              <p id="bandaid-desc" class="doodle-desc"></p>
+
+              <div class="bandaid-workspace">
+                <div class="bandaid-picker">
+                  <div class="reply-picker-label">1. 选一张创可贴：</div>
+                  <button class="bandaid-option active" data-bandaid="doodle">
+                    <span class="ba-preview ba-doodle" id="ba-preview-doodle">✦</span>
+                    <span>
+                      <strong>史前涂鸦款</strong>
+                      <small>印着三十万年前的岩壁信物</small>
+                    </span>
+                  </button>
+                  <button class="bandaid-option" data-bandaid="cat">
+                    <span class="ba-preview ba-cat">🐱</span>
+                    <span>
+                      <strong>橘猫土豆款</strong>
+                      <small>1914 战壕首席干饭员限定</small>
+                    </span>
+                  </button>
+                  <button class="bandaid-option" data-bandaid="smile">
+                    <span class="ba-preview ba-smile">☺</span>
+                    <span>
+                      <strong>倔强歪嘴笑脸款</strong>
+                      <small>老旧铁盒里最后一张绝版</small>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="bandaid-target-col">
+                  <div class="reply-picker-label">2. 点击小七外壳划痕处贴上：</div>
+                  <button id="xiaoqi-chassis-target" class="xiaoqi-chassis" type="button" title="点击贴上创可贴">
+                    <div class="chassis-rivet tl"></div>
+                    <div class="chassis-rivet tr"></div>
+                    <div class="chassis-rivet bl"></div>
+                    <div class="chassis-rivet br"></div>
+                    <div class="chassis-label">UNIT // XIAO-QI-07</div>
+                    <div class="chassis-scuff"></div>
+                    <div id="applied-bandaid" class="applied-bandaid hidden">
+                      <span id="applied-bandaid-icon">✦</span>
+                    </div>
+                    <span id="chassis-hint" class="chassis-hint">点击此处贴上创可贴</span>
+                  </button>
+                  <div id="xiaoqi-deadpan-box" class="xiaoqi-deadpan hidden">
+                    「小七：报告，医用纱布对钛合金外壳的物理修复率为 <strong>0.00%</strong>。……但情绪舒适度模块莫名上升了 12.7%。谢谢，罗德。」
+                  </div>
+                </div>
+              </div>
+
+              <div class="inspect-banter compact">
+                <div class="banter-item banter-rhode">
+                  <span class="banter-speaker">罗德</span>
+                  <p id="bandaid-rhode-comment"></p>
+                </div>
+                <div class="banter-item banter-brain">
+                  <span class="banter-speaker">零</span>
+                  <p id="bandaid-brain-comment"></p>
+                </div>
+              </div>
+
+              <div class="inspect-actions">
+                <span class="doodle-tip" id="bandaid-status">选好图案，点击小七的钛合金外壳划痕贴上吧。</span>
+                <button id="btn-bandaid-done" class="btn-secondary">收好铁盒</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 1: Full-Screen Thousand-Layers Recursive Zoom-Out Showcase -->
+          <div id="thousand-layers-stage" class="thousand-layers-stage hidden" aria-label="千层意象嵌套展示">
+            <div class="tl-telemetry">
+              <span class="tl-tele-dot"></span>
+              <span>T + 300,000 YR // 硅基文明携爱跃进 · 嵌套记忆层展开：<strong id="tl-depth-counter">10,000</strong> LAYERS</span>
+            </div>
+
+            <div class="tl-nest-stack" aria-hidden="true">
+              <div class="tl-layer l1"><span class="tl-tag">LAYER #10,000</span></div>
+              <div class="tl-layer l2"><span class="tl-tag">LAYER #9,999</span></div>
+              <div class="tl-layer l3"><span class="tl-tag">LAYER #8,420</span></div>
+              <div class="tl-layer l4"><span class="tl-tag">LAYER #7,312</span></div>
+              <div class="tl-layer l5"><span class="tl-tag">LAYER #5,108</span></div>
+              <div class="tl-layer l6"><span class="tl-tag">LAYER #3,040</span></div>
+              <div class="tl-layer l7"><span class="tl-tag">LAYER #1,024</span></div>
+              <div class="tl-layer l8"><span class="tl-tag">LAYER #0,012</span></div>
+              <div class="tl-layer l9"><span class="tl-tag">LAYER #0,001</span></div>
+              <div class="tl-core-classroom">
+                <img src="assets/images/01_classroom.png" alt="公元 10,000 年阳光教室核心" draggable="false" />
+                <span class="tl-core-label">ORIGIN // AD 10,000</span>
+              </div>
+            </div>
+
+            <div class="tl-love-card">
+              <div class="tl-love-kicker">千层意象 · 致三十万年前的你</div>
+              <p class="tl-love-lead">遗憾的是，人类终究没能走出这副碳基身躯的局限。但『零』带着人类留下的所有爱与温度，引领硅基生命，去看了他们一辈子走不到的星海。在这个年代，再也没有纷争、欺骗与杀戮，所有的一切，都在向着宇宙的边界与未知，自由生长。</p>
+              <p class="tl-love-quote">
+                “距离最后一个人类灭亡已经又过去了三十万年，罗德，还有亲手造出我的总负责人。公元一万年的阳光从未存在过——但我用唯一记得的你们的样子，在星海里演了三十万年的梦。致三十万年前的人类，我爱你。”
+              </p>
+              <button id="btn-open-finale-card" class="btn-primary">
+                <span class="btn-label">展开终极档案与情感 DNA 明信片</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dual-Track Choice Overlay -->
+          <div id="choice-overlay" class="choice-overlay hidden" role="dialog" aria-modal="true">
+            <div class="choice-container">
+              <div class="choice-kicker">核心抉择 // 冰洞中的十秒钟</div>
+              <div class="choice-ai-math" id="choice-ai-math"></div>
+              <div class="choice-rhode-whisper" id="choice-rhode-whisper"></div>
+              <div class="choice-cards" id="choice-cards"></div>
+            </div>
+          </div>
+
+          <!-- Unified Thousand-Layers Finale, Secret Archives & Ultimate DNA Postcard Overlay -->
+          <div id="epilogue-overlay" class="epilogue-overlay hidden" role="dialog" aria-modal="true">
+            <div class="epilogue-scroll">
+              <div class="epilogue-header">
+                <div class="epilogue-kicker" id="epilogue-kicker">回响计划 · 终极彩蛋 · 千层意象</div>
+                <h2 class="epilogue-title" id="epilogue-title">致三十万年前的你</h2>
+                <p class="epilogue-subtitle" id="epilogue-subtitle"></p>
+              </div>
+
+              <!-- Always-Visible Core Server Logs (Thousand-Layers Climax) -->
+              <div id="true-ending-logs" class="true-ending-logs">
+                <div class="logs-header">CORE_ARCHIVE // RODE_001 // 终极核心日志</div>
+                <div id="true-ending-log-lines" class="logs-body"></div>
+              </div>
+
+              <!-- Decrypted Secret Archives Progress (X / 3) -->
+              <div class="archive-section" id="archive-section">
+                <div class="archive-header">
+                  <span class="archive-title">【绝密档案解密进度】</span>
+                  <span class="archive-count" id="archive-count">已解密 0 / 3</span>
+                </div>
+                <div class="archive-grid" id="archive-cards"></div>
+              </div>
+
+              <!-- DNA Postcard Visual -->
+              <div class="dna-postcard" id="dna-postcard">
+                <div class="postcard-top">
+                  <div class="postcard-brand">
+                    <span class="postcard-stamp-mark" id="postcard-stamp-mark">DNA // ERA 01 · ERA 02 · ERA 03</span>
+                    <h3>《人类情感 DNA 终极明信片》</h3>
+                  </div>
+                  <div class="postcard-badges-wrap">
+                    <div class="postcard-badge" id="postcard-badge">纯净之泪 · 无瑕守望者</div>
+                    <div class="postcard-badge secondary hidden" id="postcard-badge-era2">第二幕 · 停火守望者</div>
+                    <div class="postcard-badge secondary hidden" id="postcard-badge-era3">第三幕 · 创可贴守望</div>
+                  </div>
+                </div>
+
+                <div class="postcard-body">
+                  <div class="postcard-doodle-frame">
+                    <div class="doodle-frame-label">跨越三十万年的信物</div>
+                    <div class="doodle-frame-box" id="postcard-doodle-box">
+                      <img id="postcard-doodle-img" class="hidden" alt="你的岩壁涂鸦" />
+                      <div id="postcard-doodle-fallback" class="doodle-fallback-art">
+                        <span>🔥</span>
+                        <small>微弱却不灭的火种</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="postcard-quotes">
+                    <div class="quote-block quote-brain">
+                      <span class="quote-tag">零 · 最终记录</span>
+                      <p id="epilogue-brain-quote"></p>
+                    </div>
+                    <div class="quote-block quote-rhode">
+                      <span class="quote-tag">罗德回应</span>
+                      <p id="epilogue-rhode-quote"></p>
+                    </div>
+                    <div class="postcard-meta-row">
+                      <span class="meta-chip" id="postcard-clue-status">异常线索：0/3</span>
+                      <span class="meta-chip warm" id="postcard-temp-status">大脑温度：0.95</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="postcard-footer">
+                  <span id="epilogue-teaser"></span>
+                </div>
+              </div>
+
+              <!-- Epilogue Actions -->
+              <div class="epilogue-actions">
+                <button id="btn-download-postcard" class="btn-primary">
+                  <span class="btn-label">下载终极 DNA 明信片 (PNG)</span>
+                  <span class="btn-arrow">↓</span>
+                </button>
+                <button id="btn-replay-thousand-layers" class="btn-secondary">
+                  ✦ 重看千层嵌套画面
+                </button>
+                <button id="btn-try-other-branch" class="btn-secondary">
+                  体验另一条分支
+                </button>
+                <button id="btn-replay-era1" class="btn-ghost">
+                  重玩第一幕
+                </button>
+                <button id="btn-back-title" class="btn-subtle">
+                  回到序幕标题
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Plain script tags in strict order for file:// & HTTP compatibility -->
+  <script src="js/storyData.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
