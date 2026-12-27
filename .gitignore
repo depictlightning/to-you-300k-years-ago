@@ -1,6 +1,9 @@
 # Exclude local packaged zip (>100MB GitHub file limit) and non-source temp files
 *.zip
+*.mp4
+_video_build/
 abd62470f98c4fd53bed647a05cce1ab.jpg
 plan.md
+录屏时间线.md
 .DS_Store
 Thumbs.db
